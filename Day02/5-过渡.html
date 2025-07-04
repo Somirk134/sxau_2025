@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div {
+            height: 300px;
+            background-color: red;
+            color: white;
+            text-align: center;
+            line-height: 300px;
+            font-size: 50px;
+            font-family: "楷体";
+            /* 过渡  设置需要过渡的属性的名称*/
+            transition-property: font-size;
+            /* 过渡  设置过渡时间*/
+            /* transition-duration: 2s; */
+            /* 过渡  设置过渡效果*/
+            transition-timing-function: linear;
+            /* 设置多个属性同时过渡 */
+            transition: color 2s linear, background-color 2s linear, font-size 2s linear;
+        }
+
+        div:hover {
+            font-size: 68px;
+            color: green;
+            background-color: pink;
+        }
+
+        img {
+            transition: width 2s linear;
+        }
+
+        img:hover {
+            width: 400px;
+        }
+    </style>
+</head>
+
+<body>
+    <div>山西农业大学</div>
+    <img width="300px" src="../音视频/6.jpg" alt="#">
+</body>
+
+</html>

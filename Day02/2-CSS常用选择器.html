@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* css语法
+           css规则集：选择器+声明块
+           声明块：{
+            属性名和属性值之间使用：隔开
+            多对属性之间使用：;隔开
+            最后一对属性后不加分号
+         }
+        */
+        /* 1.标签选择器：选择所有标签名为xxx的元素 */
+        div {
+            background-color: red;
+            /* 上外边距 */
+            margin-top: 10px;
+        }
+
+        /* 2.id选择器：选择所有id为xxx的元素 */
+        #second {
+            background-color: pink;
+        }
+
+        /* 3.类选择器：选择所有class为xxx的元素 */
+       .color {
+            color: blue;
+            }
+    </style>
+</head>
+
+<body>
+    <!-- 所有标签可以使用的通用属性
+    1.id 唯一标识一个元素 类似于人的身份证
+    2.class 给元素分类 类似于人名
+    3.style 给元素添加样式
+    4.title 光标是浮到标签提示说明  -->
+    <div class="color">块级元素1</div>
+    <div id="second">块级元素2</div>
+    <div>块级元素3</div>
+    <p class="color" title="我是一个p标签 我加了一个title属性">段落标签</p>
+</body>
+
+</html>

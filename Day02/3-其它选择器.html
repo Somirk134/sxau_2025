@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* 后代选择器 使用空格隔开 表示选取所有的后代标签 */
+        .parent p {
+            background-color: blue;
+        }
+        /* 子代选择器 使用 > 隔开 表示选取所有直接子代标签 */
+        .parent > p {
+            color: aliceblue;
+            background-color: pink;
+        }
+        /* 普通/通用选择器*表示选中所有标签 不计入权重计算 优先级最低 */
+        * {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="parent">
+        <p>段落标签</p>
+        <p>段落标签</p>
+        <p>段落标签</p>
+        <p>段落标签</p>
+        <div>
+            <p>段落标签</p>
+            <p>段落标签</p>
+            <p>段落标签</p>
+            <p>段落标签</p>
+        </div>
+    </div>
+    <!-- 无序列表 ul li 块级元素 默认列表标志项是小黑实心圆（desc）空心圆（circle） 实心正方体（square）-->
+    <ul type="square">
+        <li>无序列表</li>
+        <li>无序列表</li>
+        <li>无序列表</li>
+    </ul>
+    <!-- 有序列表 ol li 块级元素 默认列表标志项是数字（1）大写罗马数字（I）小写罗马数字（i）小写英文字母（a）大写英文字母（A）  -->
+    <ol type="I">
+        <li>有序列表</li>
+        <li>有序列表</li>
+        <li>有序列表</li>
+    </ol>
+</body>
+
+</html>

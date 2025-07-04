@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div {
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            /* 设置圆角边框 */
+            /* border-radius: 50%; */
+            /* 2.将动画设置给div */
+            animation-name: move;
+            /* 设置动画过渡时长 */
+            animation-duration: 2s;
+            /* 设置动画过渡曲线 */
+            animation-timing-function: linear;
+            /* 设置动画播放次数 infinite为重复执行 1为执行一次 */
+            animation-iteration-count: infinite;
+            /* 设置动画的反向执行 */
+            animation-direction: alternate;
+        }
+
+        /* 1.定义一个动画关键帧 */
+        @keyframes move {
+
+            /* 开始 结束 from to */
+            /* 需要中间过程 需要设置百分比 */
+            /* from {
+                margin-left: 0px;
+            }
+            to {
+                margin-left: 500px;
+            } */
+            0% {
+                /* transform 包含平移 旋转 缩放 */
+                transform: translateX(0px) rotate(0deg);
+            }
+
+            25% {
+                transform: translateX(50px) rotate(90deg);
+                border-radius: 10px;
+                background-color: green;
+            }
+
+            50% {
+                transform: translateX(50px) rotate(90deg);
+                border-radius: 20px;
+                background-color: pink;
+            }
+
+            75% {
+                transform: translateX(50px) rotate(90deg);
+                border-radius: 35px;
+                background-color: black;
+            }
+
+            100% {
+                transform: translateX(50px) rotate(90deg);
+                border-radius: 50%;
+                background-color: blue;
+            }
+        }
+
+        /* 2.定义一个心跳动画 */
+        @keyframes move2 {
+            from {
+                transform: scale(0.8);
+            }
+
+            to {
+                transform: scale(1.2);
+            }
+        }
+
+        img {
+            animation-name: move2;
+            animation-duration: 1s;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+        }
+    </style>
+</head>
+
+<body>
+    <div></div>
+    <img width="150px" src="../音视频/1.webp" alt="#">
+</body>
+
+</html>

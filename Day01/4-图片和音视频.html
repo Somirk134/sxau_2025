@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- src属性是链接到图片的地址，alt属性是图片的文字说明。 -->
+     <!-- width和height也是图片特有属性 只需要设置一个即可，如果设置了width，则图片的高度会自动按比例缩放，如果设置了height，则图片的宽度会自动按比例缩放。 -->
+    <img width="500px" src="../音视频/6.jpg" alt="图片加载失败文字说明">
+    <!-- <img width="500px" src="https://cdn.pixabay.com/photo/2017/08/30/17/26/please-2697951_1280.jpg" alt=""> -->
+     <!-- 音视频标签 
+      controls 控制条
+      autoplay 自动播放
+      loop 循环播放
+      muted 静音播放
+      poster 封面图
+     -->
+      <video width="400px" poster="../音视频/6.jpg" src="../音视频/1.mp4" controls></video>
+      <!-- 音频标签
+       controls 控制条
+       autoplay 自动播放
+       loop 循环播放
+       muted 静音播放
+       width height poster属性不可用
+      -->
+      <audio controls autoplay loop muted src="../音视频/1.mp3"></audio>
+</body>
+</html>
