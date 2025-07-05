@@ -26,7 +26,34 @@ JavaScript 一门具有函数式优先编程语言
     js数据类型？
         基本数据类型(简单数据类型):number string boolean null undefined symbol bigint
         引用数据类型(复杂数据类型):Object对象 
-           
+     
 ------------------------------------------------
 Gitee 代码版本控制工具 作业练习
-第一次使用需要全局配置
+    第一次使用首先需要全局配置:
+        git config --global user.name "willsonkang1"
+        git config --global user.email "2681091754@qq.com"
+    将本地代码推送到远程个人仓库：
+    第一次提交：
+       git init  初始化本地文件夹为git仓库
+       首次需要将本地仓库和远程仓库进行绑定
+       git remote add origin https://gitee.com/willsonkang1/personal-k.git   
+       查看是否绑定成功
+       git remote -v
+       将更改/新增文件提交到暂存区 git add .
+       查看git提交状态 git status 
+       将暂存区文件提交到本地仓库 git commit -m 'xxxxx'
+       将本地仓库代码推送到远程仓库 git push origin master
+
+    后续更改了文件或者代码 
+    后续提交了:
+        git add . 将更改/新增文件提交到暂存区
+        git status  查看git提交状态
+        git commit -m 'xxx' 将暂存区文件提交到本地仓库
+        git push origin master 将本地仓库代码推送到远程仓库
+
+---------------------------------------------------
+如何获取别人的代码？
+    克隆别人的项目 远程仓库
+    git clone https://gitee.com/willsonkang1/personal-k.git
+    别人更新了代码 
+    

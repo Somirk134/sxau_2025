@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- 通过vue的方式引入vue框架 -->
+    <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+</head>
+
+<body>
+    <!-- 视图层 -->
+    <div id="app"></div>
+    <!-- 1.文本插值语法 -->
+     {{ msg }}
+    {{ a }}
+    <script>
+        // 创建Vue应用
+        const { createApp } = Vue;
+        const a = ref(<a href="baidu.com">Vue</a>) 
+                createApp({
+            setup() {
+                // 应用的入口函数
+                const msg = ref('Hello Vue!');
+                return {
+                    msg,
+                    a
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>
