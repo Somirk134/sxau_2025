@@ -19,14 +19,44 @@
 
 <script setup>
 import router from '@/router' // 引入路由实例
-import { ref } from 'vue'
+import { ref, onMounted, watch } from 'vue'
+import { useRoute } from 'vue-router'
+const route = useRoute()
 // currentTag 控制当前导航对应的页面1-我的 2-发现 3-云村 4-视频
 const currentTag = ref(1)
+
+// 初始化和监听路由变化更新currentTag
+onMounted(() => {
+  updateCurrentTagFromRoute()
+})
+
+watch(
+  () => route.path,
+  () => {
+    updateCurrentTagFromRoute()
+  }
+)
+
+const updateCurrentTagFromRoute = () => {
+  switch(route.path) {
+    case '/mine':
+      currentTag.value = 1
+      break
+    case '/discover':
+      currentTag.value = 2
+      break
+    case '/cloud':
+      currentTag.value = 3
+      break
+    case '/video':
+      currentTag.value = 4
+      break
+  }
+}
+
 const handler = (tag) => {
     currentTag.value = tag
-    // 这里可以加路由跳转逻辑
-    //   console.log(tag)
-    router.push({ path: tag === 1 ? '/mine' : tag === 2 ? '/discover' : tag === 3 ? '/Cloud' : '/video' })
+    router.push({ path: tag === 1 ? '/mine' : tag === 2 ? '/discover' : tag === 3 ? '/cloud' : '/video' })
 }
 </script>
 

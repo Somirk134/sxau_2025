@@ -4,17 +4,19 @@
         <div class="box">
             <!-- 左侧是图片和文字 -->
             <div class="left">
-                <div id="face" >
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR730ZbJTSbxB84zJfqvdEmBs9wrvzsJ8JjkA&s"
+                <div class="face" :class="{ play: isPlaying, paused: !isPlaying }">
+                    <img :src="currentSong?.cover || defaultCover"
                         alt="">
                 </div>
-                <div style="margin-left: 5px; font-family: '微软雅黑'; ">一程山水（毛不易）</div>
+                <div style="margin-left: 5px; font-family: '微软雅黑'; ">
+                  {{ currentSong?.name || '暂无歌曲' }}（{{ currentSong?.singer || '未知歌手' }}）
+                </div>
             </div>
             <!-- 右侧是音乐图标和按钮 -->
             <div class="right">
                 <!-- 播放和暂停按钮 -->
-                <div class="play_btn" @click="playStatus">
-                    <van-icon v-if="!player" name="play-circle-o" size="28"></van-icon>
+                <div class="play_btn" @click="playAll">
+                    <van-icon v-if="!isPlaying" name="play-circle-o" size="28"></van-icon>
                     <van-icon v-else name="pause-circle-o" size="28"></van-icon>
                 </div>
                 <!-- 右侧图标 -->
@@ -23,55 +25,88 @@
                 </div>
             </div>
         </div>
+        <audio ref="audio" :src="currentSong?.url" />
     </div>
 </template>
 
 <script setup>
-import { ref } from 'vue';
-//控制按钮播放和暂停的变量
-const player = ref(false);
-// 控制图片暂停和播放变量
-const toggle = ref(false)
-//声明音频对象
-let audio = ref(null);
-//声明音频地址
-const audiourl = "http://123.57.81.149/1.mp3"
+import { ref, watch, inject, onMounted } from 'vue';
+import defaultCover from '@/resources/封面.jpg';
+const currentSong = inject('currentSong');
+const isPlaying = inject('isPlaying');
+const togglePlayState = inject('togglePlayState');
+const songList = inject('songList');
+const currentIndex = inject('currentIndex');
+const updateCurrentSong = inject('updateCurrentSong');
+const audio = ref(null);
+const isLoading = ref(false);
 
-// 控制播放状态
-const playStatus = () => {
-    player.value = !player.value;//切换播放状态
-    if (!audio.value) {
-        //首次点击初始化音频对象
-        audio.value = new Audio(audiourl);
-        //监听音频的播放和结束 自动停止
+import { nextTick } from 'vue';
+
+const playAll = () => {
+  if (!isPlaying.value) {
+    updateCurrentSong(0);
+    // 使用nextTick确保currentSong更新后再播放
+    nextTick(() => {
+      if (!isPlaying.value) togglePlayState();
+    });
+  } else {
+    togglePlayState();
+  }
+};
+
+// 监听歌曲切换，只做 pause、src、load，不自动 play
+watch(() => currentSong?.url, (newUrl) => {
+  if (!audio.value || !newUrl) return;
+  // 标记加载状态，src更新由模板绑定自动触发加载
+  isLoading.value = true;
+  audio.value.pause();
+});
+
+// 监听播放状态变化，只在 isPlaying.value 为 true 时尝试 play
+watch(isPlaying, (val) => {
+  // 加载中不响应播放状态变化
+  if (!audio.value || isLoading.value) return;
+  if (val) {
+    audio.value.play().catch(e => {
+      console.error('播放失败:', e);
+      // 播放失败时重置播放状态
+      isPlaying.value = false;
+    });
+  } else {
+    audio.value.pause();
+  }
+});
+
+// 播放结束后自动播放下一首
+onMounted(() => {
+    if (audio.value) {
+        // 初始加载音频
+        audio.value.load();
+        
+        // 监听元数据加载完成事件
+        // 监听音频可播放事件，确保有足够缓冲后再播放
+        audio.value.addEventListener('canplaythrough', () => {
+            // 加载完成，清除加载状态并尝试播放
+            isLoading.value = false;
+            if (isPlaying.value) {
+                audio.value.play().catch(e => {
+                    console.error('音频可播放后播放失败:', e);
+                    isPlaying.value = false;
+                });
+            }
+        });
+        
         audio.value.addEventListener('ended', () => {
-            player.value = false;//播放结束后重置
-        })
+            if (currentIndex.value < songList.value.length - 1) {
+                updateCurrentSong(currentIndex.value + 1);
+                if (!isPlaying.value) togglePlayState();
+            } else {
+                if (isPlaying.value) togglePlayState();
+            }
+        });
     }
-    //控制音频播放/暂停
-    if (player.value) {
-        //播放音频
-        audio.value.play()
-    } else {
-        //暂停音频
-        audio.value.pause()
-    }
-    toggleplay();
-}
-//同步按钮和图片状态 点击暂停按钮图片暂停旋转 点击播放按钮图片继续旋转
-const toggleplay = () => {
-    toggle.value = !toggle.value;
-    const face = document.getElementById('face');
-    if (toggle.value) {
-        // 播放时
-        face.classList.add('play');
-        face.classList.remove('paused');
-    } else {
-        // 暂停时
-        face.classList.add('paused');
-        face.classList.remove('play');
-    }
-}
+});
 </script>
 
 <style lang="less" scoped>
@@ -105,16 +140,16 @@ const toggleplay = () => {
             display: flex;
             align-items: center;
 
-            #face.play {
+            .face.play {
                 animation: rotate 2s linear infinite;
             }
 
-            #face.paused {
+            .face.paused {
                 //设置动画为暂停状态
                 animation-play-state: paused;
             }
 
-            #face>img {
+            .face>img {
                 width: 40px;
                 height: 40px;
                 border-radius: 50%;

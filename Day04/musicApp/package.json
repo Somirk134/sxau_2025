@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "date-fns": "^4.1.0",
     "pinia": "^3.0.3",
     "vant": "^4.9.20",
     "vue": "^3.5.17",
@@ -16,8 +17,11 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.0",
+    "@vue/compiler-sfc": "^3.5.17",
+    "@vue/runtime-dom": "^3.5.17",
     "less": "^4.3.0",
     "less-loader": "^12.3.0",
+    "typescript": "^5.8.3",
     "vite": "^7.0.0",
     "vite-plugin-vue-devtools": "^7.7.7"
   }
