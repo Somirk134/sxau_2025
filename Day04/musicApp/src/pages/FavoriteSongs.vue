@@ -28,7 +28,7 @@
     <!-- 音乐列表 -->
     <div v-else class="song-list-container">
       <div class="section-header">
-        <h2>我的收藏</h2>
+        <h2>我喜欢的音乐</h2>
         <span class="song-count">{{ songList.length }}首歌曲</span>
       </div>
       <div class="song-list">
